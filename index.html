@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proteksi Asuransi MANULIFE - Lindungi Masa Depan Anda dengan MANULIFE</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: #ff6b35;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30,60,114,0.9), rgba(42,82,152,0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e3f2fd" width="1200" height="600"/><circle fill="%23bbdefb" cx="200" cy="150" r="80"/><circle fill="%2390caf9" cx="900" cy="200" r="60"/><circle fill="%2342a5f5" cx="400" cy="400" r="100"/><path fill="%231e3c72" d="M0 500Q300 450 600 500T1200 500V600H0z"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-card.blue { border-top-color: #1e3c72; }
+        .feature-card.orange { border-top-color: #ff6b35; }
+        .feature-card.green { border-top-color: #51cf66; }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        /* Coverage Section */
+        .coverage {
+            background: #f8f9ff;
+            padding: 5rem 2rem;
+        }
+
+        .coverage-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .coverage-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .coverage-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin: 1rem 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="MANULIFE INSURANCE">🛡️ Proteksi Asuransi</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Keunggulan</a></li>
+                <li><a href="#coverage">Paket</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="#cta" class="cta-button">Daftar Sekarang</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Lindungi Masa Depan Keluarga Anda dengan MANULIFE</h1>
+            <p>Asuransi terbaik dengan premi terjangkau.PROTEKSI JIWA, dan kecelakaan 24/7.</p>
+            <div class="hero-buttons">
+                <a href="#cta" class="cta-button" style="background: #ff6b35; padding: 1rem 2rem;">Konsultasi Gratis</a>
+                <a href="#coverage" class="cta-button" style="background: transparent; border: 2px solid white;">Lihat Paket</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Mengapa Pilih Kami?</h2>
+        <div class="features-grid">
+            <div class="feature-card blue">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Proteksi 24/7</h3>
+                <p>Perlindungan kapan saja, di mana saja. Klaim cepat dalam 24 jam.</p>
+            </div>
+            <div class="feature-card orange">
+                <div class="feature-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>5 TAHUN YANG MENGUBAH MASA DEPAN</h3>
+                <p>PENGEMBALIAN PREMI 100%. BEBAS PAJAK.</p>
+            </div>
+            <div class="feature-card green">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>JUTAAN+ Pelanggan</h3>
+                <p>Dipercaya ribuan keluarga Indonesia. Testimoni 4.9⭐</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage" id="coverage">
+        <div class="section-title">Pilih Paket Sesuai Kebutuhan</div>
+        <div class="coverage-grid">
+            <div class="coverage-item">
+                <i class="fas fa-heartbeat" style="font-size: 3rem; color: #ff6b35; margin-bottom: 1rem;"></i>
+                <h3>PREMI TERJANGKAU</h3>
+                <div class="coverage-price">Rp 12JUTA<br><small>/TAHUN</small></div>
+                <ul style="text-align: left; list-style: none;">
+                    <li>✅ MASA BAYAR SINGGKAT</li>
+                    <li>✅ 5 TAHUN</li>
+                    <li>✅ MASA KONTRAK 20 TAHUN</li>
+                </ul>
+            </div>
+            <div class="coverage-item">
+                <i class="fas fa-user-md" style="font-size: 3rem; color: #1e3c72; margin-bottom: 1rem;"></i>
+                <h3>PREMI KEMBALI</h3>
+                <div class="coverage-price">100%<br><small></small></div>
+                <ul style="text-align: left; list-style: none;">
+                    <li>✅ BEBAS PAJAK</li>
+                    <li>✅ MELINDUNGI HAK AHLI WARIS SESUAI SYARIAT DAN HUKUM YANG BERLAKU</li>
+                    <li>✅ MENGHIDARI PEREBUTAN HARTA ATAU SENGKETA</li>
+                </ul>
+            </div>
+            <div class="coverage-item">
+                <i class="fas fa-umbrella" style="font-size: 3rem; color: #51cf66; margin-bottom: 1rem;"></i>
+                <h3>MENJAGA KESETABILAN KEUANGAN KELUARGA</h3>
+                <div class="coverage-price">PERLINDUNGAN FINANSIAL<br><small></small></div>
+                <ul style="text-align: left; list-style: none;">
+                    <li>✅ PERENCANAAN WARISAN</li>
+                    <li>✅ KETENANGAN PIKIRAN</li>
+                    <li>✅ PEMBAYARAN UTANG</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <h2>Sudah Siap Melindungi Keluarga?</h2>
+        <p>Dapatkan penawaran spesial hari ini!</p>
+        <a href="https://wa.me/6281319183158?text=Saya%20ingin%20konsultasi%20asuransi" class="cta-button" style="font-size: 1.2rem; padding: 1rem 3rem; margin-top: 1rem; display: inline-block;">Konsultasi WhatsApp <i class="fab fa-whatsapp"></i></a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Proteksi Asuransi. Semua hak dilindungi. <br>
+        Terdaftar | Klaim Mudah | Terpercaya</p>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/6281319183158?text=Halo%2C%20saya%20tertarik%20dengan%20asuransi%20Anda" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(30, 60, 114, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
